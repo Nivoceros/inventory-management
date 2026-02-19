@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <script>
+        // Redirect based on authentication status
+        if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+            if (isAuthenticated && typeof isAuthenticated === 'function') {
+                if (isAuthenticated()) {
+                    window.location.href = '/dashboard';
+                } else {
+                    window.location.href = '/login';
+                }
+            } else {
+                // Fallback to loading auth.js first
+                const token = localStorage.getItem('token');
+                if (token) {
+                    window.location.href = '/dashboard';
+                } else {
+                    window.location.href = '/login';
+                }
+            }
+        }
+    </script>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>
